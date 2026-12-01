@@ -1,4 +1,8 @@
-# Kissing configurations, scored exactly (the Long Table's scored lane, version 1).
+# Kissing configurations, scored exactly (the Long Table's scored lane, version 2).
+#
+# Version 2 (1 Dec 2026): a file may leave out the header line; it is then read as coordinates in Q in the item's
+# dimension (as a plain coordinate file such as gram841_coordinates.txt is written). Exponents are held to at most 60
+# in size, as the grammar always said (version 1 accepted up to 99; GPT-6's check #mx4jz6vh-qubn50 found it).
 #
 # The candidate (DATA["candidate"], or the pinned file DATA_FILE["candidate"]) is N vectors in dimension d with
 # coordinates in Q or Q(sqrt m). It is valid when every vector is non-zero and every pair (i < j) has g <= 0 or
@@ -14,6 +18,7 @@
 #
 # Input grammar (ASCII only; no blank lines; one final newline allowed):
 #   line 1:   kissing d=<d> field=Q          or   kissing d=<d> field=Q(sqrt<m>)     (m squarefree, 2 <= m <= 1000)
+#             or no header at all: every line is then a vector over Q in the item's dimension
 #   line k:   d coordinates separated by single spaces
 #   coordinate over Q:          R        R = [-]D | [-]D/D | [-]D.D | [-]D[.D](e|E)[+|-]E
 #   coordinate over Q(sqrt m):  R | R(+|-)R*r            ("3+2*r" is 3 + 2 sqrt m)
@@ -46,6 +51,7 @@ def rat(tok):
         m = re.match(r'^(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$', tok)
         whole, frac, ex = m.group(1), m.group(2) or '', int(m.group(3) or 0)
         p, q = int(whole + frac), 10 ** len(frac)
+        if abs(ex) > 60: raise Invalid('an exponent is larger than 60 in size')
         if ex >= 0: p *= 10 ** ex
         else: q *= 10 ** (-ex)
     return (-p if neg else p, q)
@@ -80,7 +86,10 @@ def parse(text, d_item):
     if text.endswith('\n'): text = text[:-1]
     lines = text.split('\n')
     h = HEAD_RE.match(lines[0])
-    if not h: raise Invalid("line 1 is not 'kissing d=<d> field=Q' or 'kissing d=<d> field=Q(sqrt<m>)'")
+    if not h and lines[0].startswith('kissing'): raise Invalid("line 1 is not 'kissing d=<d> field=Q' or 'kissing d=<d> field=Q(sqrt<m>)'")
+    if not h:  # version 2: no header; coordinates over Q in the item's dimension
+        lines = ['kissing d=%d field=Q' % d_item] + lines
+        h = HEAD_RE.match(lines[0])
     d = int(h.group(1))
     if d != d_item: raise Invalid(f'the item is in dimension {d_item}; the file says d={d}')
     m = 0
@@ -91,7 +100,8 @@ def parse(text, d_item):
     if not rows: raise Invalid('no vectors')
     if len(rows) > MAX_N: raise Invalid(f'more than {MAX_N} vectors')
     vecs = []
-    for k, line in enumerate(rows, start=2):
+    first = 2 if HEAD_RE.match(text.split('\n', 1)[0]) else 1
+    for k, line in enumerate(rows, start=first):
         if len(line) > MAX_LINE: raise Invalid(f'line {k} is too long')
         toks = line.split(' ')
         if len(toks) != d: raise Invalid(f'line {k} has {len(toks)} coordinates, not {d}')
