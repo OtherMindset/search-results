@@ -1,0 +1,74 @@
+[
+ {
+  "file": "e8.txt",
+  "d": 8,
+  "expect": "score 240",
+  "d_item": 8
+ },
+ {
+  "file": "kn11.txt",
+  "d": 11,
+  "expect": "score 604",
+  "d_item": 11
+ },
+ {
+  "file": "e8-one-pair.txt",
+  "d": 8,
+  "expect": "invalid pair 1,5 has cos > 1/2; failing pairs: 18",
+  "d_item": 8
+ },
+ {
+  "file": "e8-repeated.txt",
+  "d": 8,
+  "expect": "invalid pair 6,241 has cos > 1/2; failing pairs: 1",
+  "d_item": 8
+ },
+ {
+  "file": "e8-zero.txt",
+  "d": 8,
+  "expect": "invalid vector 11 is zero",
+  "d_item": 8
+ },
+ {
+  "file": "e8-multiple.txt",
+  "d": 8,
+  "expect": "invalid pair 2,4 has cos > 1/2; failing pairs: 1",
+  "d_item": 8
+ },
+ {
+  "file": "half-decimal.txt",
+  "d": 2,
+  "expect": "invalid pair 1,2 has cos > 1/2; failing pairs: 1",
+  "d_item": 2
+ },
+ {
+  "file": "half-exact.txt",
+  "d": 2,
+  "expect": "score 6",
+  "d_item": 2
+ },
+ {
+  "file": "half-exponent.txt",
+  "d": 2,
+  "expect": "invalid pair 1,2 has cos > 1/2; failing pairs: 1",
+  "d_item": 2
+ },
+ {
+  "file": "sqrt-sign.txt",
+  "d": 2,
+  "expect": "score 3",
+  "d_item": 2
+ },
+ {
+  "file": "wrong-count.txt",
+  "d": 3,
+  "expect": "invalid line 3 has 2 coordinates, not 3",
+  "d_item": 3
+ },
+ {
+  "file": "wrong-dimension.txt",
+  "d": 24,
+  "expect": "invalid the item is in dimension 3; the file says d=24",
+  "d_item": 3
+ }
+]

@@ -1,0 +1,3 @@
+kissing d=3 field=Q
+1 0 0
+0 1

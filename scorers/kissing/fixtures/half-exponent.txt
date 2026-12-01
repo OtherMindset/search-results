@@ -1,0 +1,4 @@
+kissing d=2 field=Q
+1e0 0
+5e-1 0
+-1 0
